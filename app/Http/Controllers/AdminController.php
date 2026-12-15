@@ -3,13 +3,24 @@
 namespace App\Http\Controllers;
 
 use App\Models\Barang;
+use App\Models\User;
 use Illuminate\Http\Request;
 
 class AdminController extends Controller
 {
     public function admin()
     {
-        return view('admin.beranda');
+        $jumlahBarang = Barang::count();
+        $barangMasuk = 0;
+        $barangKeluar = 0;
+        $jumlahPegawai = User::count();
+
+        return view('admin.beranda', compact(
+            'jumlahBarang',
+            'barangMasuk',
+            'barangKeluar',
+            'jumlahPegawai'
+        ));
     }
 
     public function barang()
@@ -49,4 +60,4 @@ class AdminController extends Controller
         emotify('success', 'Berhasil Di Hapus');
         return back();
     }
-}
+}   
